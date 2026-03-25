@@ -282,15 +282,65 @@ pip install django mysqlclient
 
 ## 3. Configure database
 
-In settings, database is configured as:
+This project uses MySQL by default.
 
-- Name: SoftEng2_InvementoryManagement
-- User: root
-- Password: ImongMAMA123
-- Host: localhost
-- Port: 3306
+### 3.1 Create the database in MySQL
 
-Create the database first if it does not exist.
+Run these SQL commands in MySQL client or MySQL Workbench:
+
+```sql
+CREATE DATABASE IF NOT EXISTS SoftEng2_InvementoryManagement
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+### 3.2 Open settings file
+
+Edit this file:
+
+- Pharmacy_Inventory/settings.py
+
+Look for the DATABASES block and update values as needed:
+
+```python
+DATABASES = {
+	'default': {
+		'ENGINE': 'django.db.backends.mysql',
+		'NAME': 'SoftEng2_InvementoryManagement',
+		'USER': 'root',
+		'PASSWORD': 'ImongMAMA123',
+		'HOST': 'localhost',
+		'PORT': '3306',
+	}
+}
+```
+
+### 3.3 Change database name/password (optional)
+
+If you want to use a different database name or password, change:
+
+- NAME -> your database name
+- PASSWORD -> your MySQL password
+
+Example:
+
+```python
+'NAME': 'MyCustomDB',
+'PASSWORD': 'my_new_password',
+```
+
+If you change NAME, make sure that exact database exists in MySQL before running migrations.
+
+### 3.4 Test connection and apply schema
+
+After editing settings, run:
+
+```bash
+python manage.py check
+python manage.py migrate
+```
+
+If these commands pass, your database connection is working.
 
 ## 4. Run migrations
 

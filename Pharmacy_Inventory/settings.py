@@ -91,7 +91,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'SoftEng2_InvementoryManagement',
         'USER': 'root',
-        'PASSWORD': 'ImongMAMA123',
+        'PASSWORD': '', #PLEASE ENTER YOUR PASSWORD HERE
         'HOST': 'localhost',
         # 'HOST': '127.0.0.1',
         'PORT': '3306',
